@@ -1,7 +1,7 @@
 {
-  "name": "fulltime-node",
+  "name": "fulltime-apps",
   "version": "1.0.0",
-  "description": "",
+  "description": "FullTime Apps - Ferramentas Utilitárias, Portal de Notícias e PDV",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
