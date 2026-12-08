@@ -1,14 +1,19 @@
-﻿/* =========================================================
-   ARQUIVO: routes/pdv.js
+/* =========================================================
+  ARQUIVO: routes/pdv.js
 
-   ROTAS DO MÓDULO PDV - FRENTE DE CAIXA
+  ROTAS DO MÓDULO PDV - FRENTE DE CAIXA
 
-   Tecnologias:
+  Tecnologias:
 - Node.js
 - Express.js
 - EJS (Embedded JavaScript)
 
-   Autor: Felipe Rodrigues - FullTime Technology (Otimizado 2026)
+  Tema:
+- Light
+- Dark
+- Auto
+
+  Autor: Felipe Rodrigues - FullTime Technology (Otimizado 2026)
 ========================================================= */
 
 const express = require('express');

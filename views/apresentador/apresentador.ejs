@@ -11,7 +11,7 @@
 - EJS (Embedded JavaScript)
 - WebRTC Multi-Peer / MediaRecorder / Canvas / BroadcastChannel
 
-Tema:
+  Tema:
 - Light
 - Dark
 - Auto
@@ -21,69 +21,38 @@ Tema:
 <!doctype html>
 <html lang="pt-BR" data-bs-theme="auto">
   <head>
-    <%- include('../partials/head', { pageTitle: 'Apresentador' }) %>
+    <%- include('../partials/head', { pageTitle: 'Apresentador | FullTime Technology' }) %>
     <style>
-      html,
       body {
-        height: 100%;
-        overflow: hidden;
-      }
-      @media (max-width: 991.98px) {
-        html,
-        body {
-          height: auto;
-          overflow: auto;
-        }
-      }
-      .app-shell {
-        height: 100vh;
-        padding-top: 56px;
-        padding-bottom: 46px;
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-      }
-      @media (max-width: 991.98px) {
-        .app-shell {
-          height: auto;
-          overflow: visible;
-        }
+        padding-bottom: 52px;
       }
       .stage-box {
         background: #0f1620;
         border-radius: var(--bs-border-radius-lg);
-        overflow: auto;
-        height: calc(100vh - 156px);
+        overflow: hidden;
         width: 100%;
+        aspect-ratio: 16 / 9;
+        max-height: 68vh;
         position: relative;
       }
       .stage-box canvas,
       .stage-box video.r {
         width: 100%;
-        min-height: 100%;
-        height: auto;
+        height: 100%;
         display: block;
         object-fit: contain;
         background: #0f1620;
       }
       .stage-box video.r {
         display: none;
-        height: 100%;
         background: #000;
       }
       #backLive,
       #unmuteBtn {
-        position: sticky;
+        position: absolute;
         top: 10px;
-        float: right;
-        margin: 10px 10px 0 0;
+        right: 10px;
         z-index: 5;
-      }
-      .side-panel {
-        height: calc(100vh - 156px);
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
       }
       textarea.sdp-box {
         height: 31px;
@@ -98,15 +67,12 @@ Tema:
       .drop-zone {
         border: 1.5px dashed var(--bs-border-color);
         border-radius: var(--bs-border-radius);
-        padding: 0.45rem 0.65rem;
+        padding: 0.55rem 0.75rem;
         text-align: center;
         color: var(--bs-secondary-color);
-        font-size: 0.8rem;
+        font-size: 0.82rem;
         cursor: pointer;
-        transition:
-          border-color 0.15s ease,
-          color 0.15s ease,
-          background-color 0.15s ease;
+        transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
       }
       .drop-zone:hover,
       .drop-zone.over {
@@ -115,11 +81,11 @@ Tema:
         background-color: var(--bs-success-bg-subtle);
       }
       #files {
-        max-height: 130px;
+        max-height: 160px;
         overflow-y: auto;
       }
       #files li {
-        padding: 0.3rem 0;
+        padding: 0.35rem 0;
         border-top: 1px solid var(--bs-border-color);
         display: flex;
         justify-content: space-between;
@@ -141,184 +107,128 @@ Tema:
   <body>
     <%- include('../partials/nav-sistema') %>
 
-    <main class="container-fluid px-3 app-shell">
-      <hr class="my-1 opacity-25" />
+    <main class="container-fluid py-2">
+      <div class="card card-custom border-0 shadow-sm">
+        <div class="card-header bg-success text-white d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <h3 class="mb-0 fs-4">🎙️ Estúdio de Apresentação &amp; Transmissão P2P</h3>
+          <span id="roomBadge" class="badge text-bg-light text-dark">Sala: 0 convidados</span>
+        </div>
 
-      <!-- BARRA SUPERIOR DE CONTROLES DA APRESENTAÇÃO -->
-      <div class="card shadow-sm mb-2 flex-shrink-0">
-        <div class="card-body py-1 px-3 d-flex flex-wrap align-items-center gap-2">
-          <h1 class="h6 mb-0 me-2 fw-semibold text-success-emphasis">Apresentador</h1>
-
-          <button id="bScr" type="button" class="btn btn-outline-success btn-sm tx-only">
-            Compartilhar tela / janela
-          </button>
-          <button id="bCam" type="button" class="btn btn-outline-success btn-sm tx-only">
-            Câmera
-          </button>
-          <button id="bMic" type="button" class="btn btn-outline-success btn-sm tx-only">
-            Microfone
-          </button>
-          <button id="bPause" type="button" class="btn btn-outline-warning btn-sm tx-only">
-            ⏸️ Pausar
-          </button>
-          <button id="bRec" type="button" class="btn btn-outline-danger btn-sm tx-only">
-            Gravar
-          </button>
-          <button id="bNewTab" type="button" class="btn btn-outline-primary btn-sm tx-only">
-            🪟 Abrir Aba Cliente
-          </button>
-          <span id="roomBadge" class="badge text-bg-secondary">Sala: 0 convidados</span>
-
-          <div class="ms-auto d-flex align-items-center gap-2">
-            <select id="res" class="form-select form-select-sm w-auto tx-only" title="Resolução">
-              <option value="1280x720">720p</option>
-              <option value="1920x1080">1080p</option>
-            </select>
-            <button id="bFs" type="button" class="btn btn-outline-secondary btn-sm">
-              Tela cheia
+        <div class="bg-body-tertiary border-bottom px-3 py-2 sticky-top" style="top: var(--navbar-height, 56px); z-index: 1010;">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <button id="bScr" type="button" class="btn btn-outline-success btn-sm fw-semibold tx-only">
+              🖥️ Compartilhar tela / janela
             </button>
+            <button id="bCam" type="button" class="btn btn-outline-success btn-sm fw-semibold tx-only">
+              📷 Câmera
+            </button>
+            <button id="bMic" type="button" class="btn btn-outline-success btn-sm fw-semibold tx-only">
+              🎤 Microfone
+            </button>
+            <button id="bPause" type="button" class="btn btn-outline-warning btn-sm fw-semibold tx-only">
+              ⏸️ Pausar
+            </button>
+            <button id="bRec" type="button" class="btn btn-outline-danger btn-sm fw-semibold tx-only">
+              ⏺️ Gravar
+            </button>
+            <button id="bNewTab" type="button" class="btn btn-outline-primary btn-sm fw-semibold tx-only">
+              🪟 Abrir Aba Cliente
+            </button>
+
+            <div class="ms-auto d-flex align-items-center gap-2">
+              <select id="res" class="form-select form-select-sm w-auto tx-only" title="Resolução" aria-label="Resolução">
+                <option value="1280x720">720p</option>
+                <option value="1920x1080">1080p</option>
+              </select>
+              <button id="bFs" type="button" class="btn btn-outline-secondary btn-sm">
+                ⛶ Tela cheia
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-      <!-- ALERTA DE MENSAGENS / ERROS -->
-      <div
-        id="msg"
-        class="alert alert-danger py-1 px-3 small mb-2 d-none flex-shrink-0"
-        role="alert"
-      ></div>
-      <!-- GRADE PRINCIPAL: PALCO ROLÁVEL + COLUNA DIREITA FIXA -->
-      <div class="row g-2 align-items-start flex-grow-1 overflow-hidden">
-        <!-- COLUNA ESQUERDA: SOMENTE ESTA JANELA TEM BARRA DE ROLAGEM -->
-        <div class="col-12 col-lg-8 col-xl-9">
-          <div class="stage-box shadow-sm">
-            <button
-              id="backLive"
-              type="button"
-              class="btn btn-dark btn-sm border-light-subtle"
-              hidden
-            >
-              Voltar ao ao vivo
-            </button>
-            <button id="unmuteBtn" type="button" class="btn btn-warning btn-sm" hidden>
-              🔊 Ativar som
-            </button>
-            <canvas id="cv" width="1280" height="720"></canvas>
-            <video id="rv" class="r" autoplay muted playsinline controls></video>
+
+        <div class="card-body pt-3">
+          <div id="msg" class="alert alert-danger py-2 px-3 small mb-3 d-none" role="alert"></div>
+
+          <div class="row g-3 align-items-start">
+            <div class="col-12 col-lg-8 col-xl-9">
+              <div class="border rounded-3 p-2 bg-body-tertiary bg-opacity-25">
+                <div class="stage-box shadow-sm">
+                  <button id="backLive" type="button" class="btn btn-dark btn-sm border-light-subtle" hidden>
+                    Voltar ao ao vivo
+                  </button>
+                  <button id="unmuteBtn" type="button" class="btn btn-warning btn-sm" hidden>
+                    🔊 Ativar som
+                  </button>
+                  <canvas id="cv" width="1280" height="720"></canvas>
+                  <video id="rv" class="r" autoplay muted playsinline controls></video>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-4 col-xl-3">
+              <section id="secTx" class="border rounded-3 p-3 mb-3 bg-body-tertiary bg-opacity-25">
+                <div class="d-flex justify-content-between align-items-center mb-2 pb-1 border-bottom">
+                  <h5 class="titulo-secao fs-6 mb-0">Transmitir (1x1 ou Grupo)</h5>
+                  <span id="st" class="badge text-bg-secondary">Sem conexão</span>
+                </div>
+                <p class="text-body-secondary small mb-2">
+                  Gere convite para cada convidado (automático em abas locais).
+                </p>
+
+                <div class="input-group input-group-sm mb-2">
+                  <button id="bOffer" type="button" class="btn btn-success">1. Convite</button>
+                  <textarea id="offer" class="form-control sdp-box" placeholder="Convite gerado (+1 pessoa)" readonly></textarea>
+                  <button type="button" class="btn btn-outline-secondary cp" data-t="offer">Copiar</button>
+                </div>
+
+                <div class="input-group input-group-sm">
+                  <textarea id="ansIn" class="form-control sdp-box" placeholder="Cole a resposta do convidado"></textarea>
+                  <button id="bAns" type="button" class="btn btn-primary">2. Conectar</button>
+                </div>
+
+                <div id="guestList" class="d-flex flex-wrap gap-1 mt-2"></div>
+              </section>
+              <section id="secRx" class="border rounded-3 p-3 mb-3 bg-body-tertiary bg-opacity-25">
+                <div class="d-flex justify-content-between align-items-center mb-2 pb-1 border-bottom">
+                  <h5 class="titulo-secao fs-6 mb-0">Sou espectador</h5>
+                  <span id="stGuest" class="badge text-bg-secondary">Aguardando</span>
+                </div>
+
+                <div class="input-group input-group-sm mb-2">
+                  <textarea id="offIn" class="form-control sdp-box" placeholder="Cole o convite aqui"></textarea>
+                  <button id="bJoin" type="button" class="btn btn-success">Entrar</button>
+                </div>
+
+                <div class="input-group input-group-sm">
+                  <textarea id="ans" class="form-control sdp-box" placeholder="Resposta gerada" readonly></textarea>
+                  <button type="button" class="btn btn-outline-secondary cp" data-t="ans">Copiar</button>
+                </div>
+              </section>
+
+              <section class="border rounded-3 p-3 bg-body-tertiary bg-opacity-25">
+                <div class="d-flex justify-content-between align-items-center mb-2 pb-1 border-bottom">
+                  <h5 class="titulo-secao fs-6 mb-0">Arquivos e Gravações</h5>
+                  <button id="bSendLast" type="button" class="btn btn-success btn-sm py-0 px-2" hidden>
+                    Enviar gravação
+                  </button>
+                </div>
+
+                <div class="drop-zone" id="drop" tabindex="0">Solte arquivos/gravações ou clique</div>
+                <input id="fi" type="file" multiple hidden />
+                <ul id="files" class="list-unstyled mb-0 mt-2"></ul>
+              </section>
+            </div>
           </div>
-        </div>
-        <!-- COLUNA DIREITA: FIXA NA TELA -->
-        <div class="col-12 col-lg-4 col-xl-3 side-panel">
-          <!-- CARD TRANSMISSOR / SALA EM GRUPO COMPACTO -->
-          <section id="secTx" class="card shadow-sm mb-2">
-            <div class="card-body p-2">
-              <div class="d-flex justify-content-between align-items-center mb-1">
-                <h2 class="small fw-semibold mb-0">Transmitir (1x1 ou Grupo)</h2>
-                <span id="st" class="badge text-bg-secondary">Sem conexão</span>
-              </div>
-              <p class="text-body-secondary mb-2" style="font-size: 0.72rem; line-height: 1.2">
-                Gere convite para cada convidado (automático em abas locais).
-              </p>
-
-              <div class="input-group input-group-sm mb-1">
-                <button id="bOffer" type="button" class="btn btn-success">1. Convite</button>
-                <textarea
-                  id="offer"
-                  class="form-control sdp-box"
-                  placeholder="Convite gerado (+1 pessoa)"
-                  readonly
-                ></textarea>
-                <button type="button" class="btn btn-outline-secondary cp" data-t="offer">
-                  Copiar
-                </button>
-              </div>
-
-              <div class="input-group input-group-sm">
-                <textarea
-                  id="ansIn"
-                  class="form-control sdp-box"
-                  placeholder="Cole a resposta do convidado"
-                ></textarea>
-                <button id="bAns" type="button" class="btn btn-primary">2. Conectar</button>
-              </div>
-
-              <div id="guestList" class="d-flex flex-wrap gap-1 mt-2"></div>
-            </div>
-          </section>
-
-          <!-- CARD ESPECTADOR / CONVIDADO COMPACTO -->
-          <section id="secRx" class="card shadow-sm mb-2">
-            <div class="card-body p-2">
-              <div class="d-flex justify-content-between align-items-center mb-1">
-                <h2 class="small fw-semibold mb-0">Sou espectador</h2>
-                <span id="stGuest" class="badge text-bg-secondary">Aguardando</span>
-              </div>
-
-              <div class="input-group input-group-sm mb-1">
-                <textarea
-                  id="offIn"
-                  class="form-control sdp-box"
-                  placeholder="Cole o convite aqui"
-                ></textarea>
-                <button id="bJoin" type="button" class="btn btn-success">Entrar</button>
-              </div>
-
-              <div class="input-group input-group-sm">
-                <textarea
-                  id="ans"
-                  class="form-control sdp-box"
-                  placeholder="Resposta gerada"
-                  readonly
-                ></textarea>
-                <button type="button" class="btn btn-outline-secondary cp" data-t="ans">
-                  Copiar
-                </button>
-              </div>
-            </div>
-          </section>
-          <!-- CARD ARQUIVOS E GRAVAÇÕES COMPACTO -->
-          <section class="card shadow-sm mb-0 flex-grow-1 d-flex flex-column overflow-hidden">
-            <div class="card-body p-2 d-flex flex-column overflow-hidden">
-              <div class="d-flex justify-content-between align-items-center mb-1">
-                <h2 class="small fw-semibold mb-0">Arquivos e Gravações</h2>
-                <button
-                  id="bSendLast"
-                  type="button"
-                  class="btn btn-success btn-sm py-0 px-2"
-                  style="font-size: 0.72rem"
-                  hidden
-                >
-                  Enviar gravação
-                </button>
-              </div>
-
-              <div class="drop-zone" id="drop" tabindex="0">Solte arquivos/gravações ou clique</div>
-              <input id="fi" type="file" multiple hidden />
-              <ul id="files" class="list-unstyled mb-0 mt-1 flex-grow-1"></ul>
-            </div>
-          </section>
         </div>
       </div>
     </main>
 
-    <!-- BARRA FIXA INFERIOR DE CONTROLES DA CÂMERA (NO LUGAR DO FOOTER) -->
-    <footer
-      class="footer fixed-bottom py-2 bg-body-tertiary border-top shadow-sm tx-only"
-      id="camBar"
-    >
-      <div
-        class="container-fluid px-3 d-flex flex-wrap align-items-center gap-3 small text-body-secondary"
-      >
+    <footer class="footer fixed-bottom py-2 bg-body-tertiary border-top shadow-sm tx-only" id="camBar">
+      <div class="container-fluid px-3 d-flex flex-wrap align-items-center gap-3 small text-body-secondary">
         <label class="d-flex align-items-center gap-2 mb-0">
           <span>Tamanho da câmera</span>
-          <input
-            id="sz"
-            type="range"
-            class="form-range"
-            style="width: 120px"
-            min="10"
-            max="45"
-            value="20"
-          />
+          <input id="sz" type="range" class="form-range" style="width: 120px" min="10" max="45" value="20" />
         </label>
         <div class="form-check mb-0">
           <input id="rd" class="form-check-input" type="checkbox" checked />
@@ -336,8 +246,6 @@ Tema:
     <video id="cam" muted playsinline hidden></video>
 
     <%- include('../partials/scripts') %>
-
-    <!-- SCRIPT EXTERNO DO APRESENTADOR -->
     <script src="/js/apresentador/apresentador.js"></script>
   </body>
 </html>

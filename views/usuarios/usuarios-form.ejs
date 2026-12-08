@@ -17,7 +17,7 @@
 
   Autor: Felipe Rodrigues - FullTime Technology (Otimizado 2026)
 ========================================================= -->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR" data-bs-theme="auto">
 <head>
     <% const usuarioForm = (typeof locals !== 'undefined' && locals.usuario) ? locals.usuario : {}; %>
@@ -163,7 +163,7 @@
                                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2 pb-2 border-bottom">
                                         <div>
                                             <h5 class="titulo-secao mb-0">Permissões por Departamento / Módulo</h5>
-                                            <small class="text-secondary">Defina exatamente o que este usuário pode fazer em cada setor do ERP.</small>
+                                            <small class="text-secondary">Defina exatamente o que este usuário pode fazer em cada setor do sistema.</small>
                                         </div>
                                         <span id="avisoAdminMatriz" class="badge text-bg-danger <%= perfilAtual === 'admin' ? '' : 'd-none' %>">
                                             Administrador possui acesso total automático

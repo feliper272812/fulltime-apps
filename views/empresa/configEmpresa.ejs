@@ -17,69 +17,43 @@
 
   Autor: Felipe Rodrigues - FullTime Technology (Otimizado 2026)
 ========================================================= -->
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="pt-BR" data-bs-theme="auto">
 <head>
   <%- include('../partials/head', { pageTitle: 'Configurações da Empresa' }) %>
-  <style>
-    html, body { height: 100%; overflow: hidden !important; }
-    #configEmpresaCard {
-      position: fixed !important;
-      top: calc(var(--navbar-height, 56px) + 2px) !important;
-      bottom: 36px !important;
-      left: 12px !important;
-      right: 12px !important;
-      display: flex !important;
-      flex-direction: column !important;
-      overflow: hidden !important;
-    }
-    #configEmpresaCard > .card-body {
-      flex: 1 1 auto;
-      display: flex;
-      flex-direction: column;
-      overflow-y: auto;
-      padding: 0.75rem 1rem;
-    }
-    #configEmpresaCard > .card-body > .row {
-      flex: 1 1 auto;
-    }
-    .titulo-secao {
-      border-bottom: 2px solid var(--bs-success);
-      padding-bottom: 4px;
-      margin-bottom: 10px;
-      font-weight: 600;
-      color: var(--bs-success-text-emphasis);
-    }
-    #configEmpresaCard .mb-3 { margin-bottom: 0.5rem !important; }
-    #configEmpresaCard .mt-4 { margin-top: 0.75rem !important; }
-  </style>
 </head>
 <body>
-
   <%- include('../partials/nav-sistema') %>
   <%
-    const usuarioAtualEmp = (typeof usuarioLogado !== 'undefined' && usuarioLogado) ? usuarioLogado : null;
-    const perfilAtualEmp = usuarioAtualEmp ? (usuarioAtualEmp.perfil || 'admin') : 'admin';
+    const usuarioAtualEmpresa = (typeof locals !== 'undefined' && (locals.usuarioLogado || locals.usuario || locals.usuarioAtual))
+      ? (locals.usuarioLogado || locals.usuario || locals.usuarioAtual)
+      : null;
+    const perfilAtualEmpresa = usuarioAtualEmpresa?.perfil || 'admin';
 
     const checarPermissaoEmpresa = (acao) => {
-      if (typeof temPermissao === 'function') return temPermissao('empresa', acao);
-      return perfilAtualEmp === 'admin';
+      if (typeof locals !== 'undefined' && typeof locals.temPermissao === 'function') {
+        return locals.temPermissao('empresa', acao);
+      }
+      if (perfilAtualEmpresa === 'admin' || perfilAtualEmpresa === 'gerente') return true;
+      if (acao === 'visualizar') return true;
+      return false;
     };
 
     const podeCriarEmpresa = checarPermissaoEmpresa('criar');
     const podeEditarEmpresa = checarPermissaoEmpresa('editar');
-    const isModoNovo = Boolean(typeof modoNovo !== 'undefined' && modoNovo);
+    const isModoNovo = Boolean(typeof locals !== 'undefined' && locals.modoNovo);
     const podeSalvarEmpresa = isModoNovo ? podeCriarEmpresa : podeEditarEmpresa;
 
-    const sucessoMsg = (typeof sucesso !== 'undefined' && sucesso) ? sucesso : null;
-    const erroMsg = (typeof erro !== 'undefined' && erro) ? erro : null;
-    const empAtiva = (typeof empresaAtiva !== 'undefined' && empresaAtiva) ? empresaAtiva : {};
-    const empEdicao = (typeof empresaEdicao !== 'undefined' && empresaEdicao) ? empresaEdicao : {};
-    const listaEmpresas = (typeof empresas !== 'undefined' && Array.isArray(empresas)) ? empresas : [];
+    const sucessoMsg = (typeof locals !== 'undefined' && locals.sucesso) ? locals.sucesso : null;
+    const erroMsg = (typeof locals !== 'undefined' && locals.erro) ? locals.erro : null;
+    const empAtiva = (typeof locals !== 'undefined' && locals.empresaAtiva) ? locals.empresaAtiva : {};
+    const empEdicao = (typeof locals !== 'undefined' && locals.empresaEdicao) ? locals.empresaEdicao : {};
+    const listaEmpresas = (typeof locals !== 'undefined' && Array.isArray(locals.empresas)) ? locals.empresas : [];
   %>
 
-  <main class="container-fluid">
-    <div id="configEmpresaCard" class="card border-0 shadow-sm" style="border-radius: 0 0 16px 16px !important;">
+  <main class="container-fluid py-2">
+    <div class="card card-custom border-0 shadow-sm">
       <div class="card-header bg-success text-white d-flex flex-wrap align-items-center justify-content-between gap-2">
         <h3 class="mb-0 fs-4">Configurações da Empresa</h3>
         <% if (!podeSalvarEmpresa) { %>
@@ -90,21 +64,22 @@
       <%- include('../partials/erp-toolbar', {
         toolbar: {
           departamento: 'empresa',
-          sticky: false,
+          sticky: true,
           acoes: [
-            { tipo: 'link', texto: 'Nova Empresa', icone: '🆕', classe: 'btn-success', href: '/empresa?novo=1', permissao: 'criar' },
-            { tipo: 'submit', texto: 'Salvar', icone: '💾', classe: 'btn-primary', form: 'formConfigEmpresa', permissao: isModoNovo ? 'criar' : 'editar' },
-            { tipo: 'link', texto: 'Retaguarda', icone: '←', classe: 'btn-outline-secondary', href: '/retaguarda' }
+            { tipo: 'link', texto: 'Nova Empresa', icone: '🆕', classe: 'btn-primary', href: '/empresa?novo=1', permissao: 'criar' },
+            { tipo: 'submit', texto: 'Salvar', icone: '💾', classe: 'btn-success', form: 'formConfigEmpresa', permissao: isModoNovo ? 'criar' : 'editar' },
+            { tipo: 'link', texto: 'Início', icone: '🏠', classe: 'btn-outline-secondary', href: '/' }
           ],
           total: listaEmpresas.length,
           labelTotal: 'Empresas'
         }
       }) %>
-      <div class="card-body">
-        <p class="text-muted small mb-2">Gerencie os dados cadastrais exibidos nas impressões (Orçamentos, OS, PDV e Cupom Fiscal)</p>
+
+      <div class="card-body pt-2">
+        <p class="text-muted small mb-2">Gerencie os dados cadastrais exibidos nas impressões e documentos do sistema (PDV, Cupom Fiscal e Relatórios)</p>
 
         <% if (sucessoMsg) { %>
-          <div class="alert alert-success alert-dismissible fade show" role="alert">
+          <div class="alert alert-success alert-dismissible fade show" role="status">
             <strong>Sucesso:</strong> <%= sucessoMsg %>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
           </div>
@@ -135,79 +110,87 @@
             <%= [empAtiva.cidade, empAtiva.uf].filter(Boolean).join('/') %><% if (empAtiva.telefone) { %> &bull; <%= empAtiva.telefone %><% } %>
           </div>
         </div>
-
         <div class="row g-4">
           <div class="col-lg-6">
             <div class="card shadow-sm border-0 card-custom h-100">
-              <div class="card-header bg-success text-white fw-semibold">
-                <%= isModoNovo ? 'Cadastrar Nova Empresa' : `Editar Empresa #${empEdicao.id || ''}` %>
+              <div class="card-header bg-success text-white fw-semibold d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <span><%= isModoNovo ? 'Cadastrar Nova Empresa' : `Editar Empresa #${empEdicao.id || ''}` %></span>
+                <span class="badge <%= isModoNovo ? 'text-bg-primary' : 'text-bg-light text-dark' %>">
+                  <%= isModoNovo ? '🆕 Novo Registro' : '✏️ Edição' %>
+                </span>
               </div>
               <div class="card-body">
                 <form id="formConfigEmpresa" method="post" action="/empresa" autocomplete="off">
                   <fieldset <%= !podeSalvarEmpresa ? 'disabled' : '' %> class="border-0 p-0 m-0">
                     <input type="hidden" name="id" value="<%= empEdicao.id || '' %>">
 
-                    <h6 class="titulo-secao">Identificação Fiscal</h6>
+                    <div class="border rounded-3 p-3 mb-3 bg-body-tertiary bg-opacity-25">
+                      <h5 class="titulo-secao mb-3 pb-2 border-bottom">Identificação Fiscal</h5>
 
-                    <div class="mb-3">
-                      <label class="form-label fw-semibold" for="razaoSocial">Razão Social *</label>
-                      <input type="text" id="razaoSocial" name="razaoSocial" class="form-control"
-                             maxlength="180" required value="<%= empEdicao.razaoSocial || '' %>"
-                             placeholder="Ex.: FullTime Technology Ltda">
-                    </div>
-
-                    <div class="row">
-                      <div class="col-md-7 mb-3">
-                        <label class="form-label fw-semibold" for="nomeFantasia">Nome / Expressão Fantasia *</label>
-                        <input type="text" id="nomeFantasia" name="nomeFantasia" class="form-control"
-                               maxlength="140" required value="<%= empEdicao.nomeFantasia || '' %>"
-                               placeholder="Ex.: FullTime Technology">
+                      <div class="mb-3">
+                        <label class="form-label fw-semibold" for="razaoSocial">Razão Social <span class="text-danger">*</span></label>
+                        <input type="text" id="razaoSocial" name="razaoSocial" class="form-control"
+                               maxlength="180" required value="<%= empEdicao.razaoSocial || '' %>"
+                               placeholder="Ex.: FullTime Technology Ltda">
                       </div>
-                      <div class="col-md-5 mb-3">
-                        <label class="form-label fw-semibold" for="cnpj">CNPJ *</label>
-                        <input type="text" id="cnpj" name="cnpj" class="form-control"
-                               maxlength="20" required value="<%= empEdicao.cnpj || '' %>"
-                               placeholder="00.000.000/0001-00">
-                      </div>
-                    </div>
 
-                    <h6 class="titulo-secao mt-2">Contato e Localização</h6>
-
-                    <div class="row">
-                      <div class="col-md-5 mb-3">
-                        <label class="form-label fw-semibold" for="telefone">Telefone / WhatsApp</label>
-                        <input type="text" id="telefone" name="telefone" class="form-control"
-                               maxlength="30" value="<%= empEdicao.telefone || '' %>"
-                               placeholder="(51) 3333-3333">
-                      </div>
-                      <div class="col-md-7 mb-3">
-                        <label class="form-label fw-semibold" for="email">E-mail Comercial</label>
-                        <input type="email" id="email" name="email" class="form-control"
-                               maxlength="140" value="<%= empEdicao.email || '' %>"
-                               placeholder="contato@empresa.com.br">
+                      <div class="row g-3">
+                        <div class="col-md-7">
+                          <label class="form-label fw-semibold" for="nomeFantasia">Nome / Expressão Fantasia <span class="text-danger">*</span></label>
+                          <input type="text" id="nomeFantasia" name="nomeFantasia" class="form-control"
+                                 maxlength="140" required value="<%= empEdicao.nomeFantasia || '' %>"
+                                 placeholder="Ex.: FullTime Technology">
+                        </div>
+                        <div class="col-md-5">
+                          <label class="form-label fw-semibold" for="cnpj">CNPJ <span class="text-danger">*</span></label>
+                          <input type="text" id="cnpj" name="cnpj" class="form-control"
+                                 maxlength="20" required value="<%= empEdicao.cnpj || '' %>"
+                                 placeholder="00.000.000/0001-00">
+                        </div>
                       </div>
                     </div>
 
-                    <div class="row">
-                      <div class="col-md-9 mb-3">
-                        <label class="form-label fw-semibold" for="cidade">Cidade</label>
-                        <input type="text" id="cidade" name="cidade" class="form-control"
-                               maxlength="100" value="<%= empEdicao.cidade || '' %>"
-                               placeholder="Canoas">
+                    <div class="border rounded-3 p-3 mb-3 bg-body-tertiary bg-opacity-25">
+                      <h5 class="titulo-secao mb-3 pb-2 border-bottom">Contato e Localização</h5>
+
+                      <div class="row g-3 mb-3">
+                        <div class="col-md-5">
+                          <label class="form-label fw-semibold" for="telefone">Telefone / WhatsApp</label>
+                          <input type="text" id="telefone" name="telefone" class="form-control"
+                                 maxlength="30" value="<%= empEdicao.telefone || '' %>"
+                                 placeholder="(51) 3333-3333">
+                        </div>
+                        <div class="col-md-7">
+                          <label class="form-label fw-semibold" for="email">E-mail Comercial</label>
+                          <input type="email" id="email" name="email" class="form-control"
+                                 maxlength="140" value="<%= empEdicao.email || '' %>"
+                                 placeholder="contato@empresa.com.br">
+                        </div>
                       </div>
-                      <div class="col-md-3 mb-3">
-                        <label class="form-label fw-semibold" for="uf">UF</label>
-                        <input type="text" id="uf" name="uf" class="form-control text-uppercase"
-                               maxlength="2" value="<%= empEdicao.uf || '' %>"
-                               placeholder="RS">
+
+                      <div class="row g-3">
+                        <div class="col-md-9">
+                          <label class="form-label fw-semibold" for="cidade">Cidade</label>
+                          <input type="text" id="cidade" name="cidade" class="form-control"
+                                 maxlength="100" value="<%= empEdicao.cidade || '' %>"
+                                 placeholder="Canoas">
+                        </div>
+                        <div class="col-md-3">
+                          <label class="form-label fw-semibold" for="uf">UF</label>
+                          <input type="text" id="uf" name="uf" class="form-control text-uppercase"
+                                 maxlength="2" value="<%= empEdicao.uf || '' %>"
+                                 placeholder="RS">
+                        </div>
                       </div>
                     </div>
 
-                    <div class="form-check mb-3">
-                      <input class="form-check-input" type="checkbox" id="ativaCheck" name="ativa" value="1" checked>
-                      <label class="form-check-label small" for="ativaCheck">
-                        Definir como empresa ativa imediatamente (atualiza MySQL e sincroniza o arquivo <code>.env</code>)
-                      </label>
+                    <div class="border rounded-3 p-3 mb-3 bg-body-tertiary bg-opacity-25">
+                      <div class="form-check mb-0">
+                        <input class="form-check-input" type="checkbox" id="ativaCheck" name="ativa" value="1" checked>
+                        <label class="form-check-label small" for="ativaCheck">
+                          Definir como empresa ativa imediatamente (atualiza MySQL e sincroniza o arquivo <code>.env</code>)
+                        </label>
+                      </div>
                     </div>
 
                     <% if (podeSalvarEmpresa) { %>
@@ -230,9 +213,9 @@
                 <span class="badge text-bg-secondary">ID #1 = Padrão FullTime</span>
               </div>
               <div class="card-body p-0">
-                <div class="table-responsive">
-                  <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
+                <div class="table-responsive table-scroll">
+                  <table class="table table-striped table-hover table-sm align-middle mb-0">
+                    <thead class="table-dark">
                       <tr>
                         <th class="ps-3">#</th>
                         <th>Empresa / CNPJ</th>
@@ -241,9 +224,9 @@
                       </tr>
                     </thead>
                     <tbody>
-                      <% for (let i = 0; i < listaEmpresas.length; i++) { const emp = listaEmpresas[i]; %>
+                      <% listaEmpresas.forEach(emp => { %>
                         <tr class="<%= emp.ativa ? 'table-success' : '' %>">
-                          <td class="ps-3 fw-bold"><%= emp.id %></td>
+                          <td class="ps-3 fw-bold text-muted"><%= emp.id %></td>
                           <td>
                             <div class="fw-semibold"><%= emp.nomeFantasia %></div>
                             <div class="text-muted small"><%= emp.razaoSocial %></div>
@@ -257,19 +240,19 @@
                             <% } %>
                           </td>
                           <% if (podeEditarEmpresa) { %>
-                            <td class="text-end pe-3">
+                            <td class="text-end pe-3 text-nowrap action-cell">
                               <div class="d-inline-flex gap-1">
-                                <a href="/empresa?id=<%= emp.id %>" class="btn btn-sm btn-outline-primary">Editar</a>
+                                <a href="/empresa?id=<%= emp.id %>" class="btn btn-sm btn-outline-primary py-0">Editar</a>
                                 <% if (!emp.ativa) { %>
                                   <form method="post" action="/empresa/<%= emp.id %>/ativar" class="d-inline">
-                                    <button type="submit" class="btn btn-sm btn-success">Ativar</button>
+                                    <button type="submit" class="btn btn-sm btn-success py-0">Ativar</button>
                                   </form>
                                 <% } %>
                               </div>
                             </td>
                           <% } %>
                         </tr>
-                      <% } %>
+                      <% }) %>
                     </tbody>
                   </table>
                 </div>

@@ -1,20 +1,20 @@
 /* =========================================================
-   ARQUIVO: routes/empresa.js
+  ARQUIVO: routes/empresa.js
 
-   GESTÃO DE DADOS DA EMPRESA (WHITE-LABEL: MYSQL + .ENV)
+  GESTÃO DE DADOS DA EMPRESA (WHITE-LABEL: MYSQL + .ENV)
 
-   Tecnologias:
+  Tecnologias:
 - Node.js
 - Express.js
 - MySQL2
 - EJS (Embedded JavaScript)
 
-   Tema:
+  Tema:
 - Light
 - Dark
 - Auto
 
-   Autor: Felipe Rodrigues - FullTime Technology (Otimizado 2026)
+  Autor: Felipe Rodrigues - FullTime Technology (Otimizado 2026)
 ========================================================= */
 
 const express = require('express');
@@ -22,7 +22,8 @@ const router = express.Router();
 
 const {
   exigirAutenticacao,
-  obterConexao
+  obterConexao,
+  idValido
 } = require('../private/js/shared');
 
 const {
@@ -77,8 +78,8 @@ router.get('/', exigirPermissao('empresa', 'visualizar'), async (req, res) => {
       empresaAtiva,
       empresaEdicao,
       modoNovo,
-      sucesso: req.query.sucesso || '',
-      erro: req.query.erro || ''
+      sucesso: String(req.query.sucesso || ''),
+      erro: String(req.query.erro || '')
     });
   } catch (err) {
     res.status(500).render('empresa/configEmpresa', {
@@ -113,6 +114,10 @@ router.post('/', (req, res, next) => {
 
   let conexao;
   try {
+    if (idRaw && !idValido(idRaw)) {
+      throw new Error('ID de empresa inválido.');
+    }
+
     if (!razaoSocial || !nomeFantasia || !cnpjInformado) {
       throw new Error('Preencha Razão Social, Nome Fantasia e CNPJ.');
     }
@@ -151,6 +156,10 @@ router.post('/', (req, res, next) => {
 });
 
 router.post('/:id/ativar', exigirPermissao('empresa', 'editar'), async (req, res) => {
+  if (!idValido(req.params.id)) {
+    return res.redirect(`/empresa?erro=${encodeURIComponent('ID de empresa inválido.')}`);
+  }
+
   const id = Number(req.params.id);
   let conexao;
   try {

@@ -1,4 +1,4 @@
-﻿<!-- =========================================================
+<!-- =========================================================
   ARQUIVO: views/markdown-editor/markdown-editor.ejs
 
   EDITOR E VISUALIZADOR DE ARQUIVOS MARKDOWN COM MERMAID
@@ -10,7 +10,7 @@
 - ExpressJS
 - EJS (Embedded JavaScript)
 
-Tema:
+  Tema:
 - Light
 - Dark
 - Auto
@@ -25,34 +25,30 @@ Tema:
 </head>
 <body>
     <%- include('../partials/nav-sistema') %>
-    <% const mensagemEditor = (typeof locals !== 'undefined' && locals.mensagem) ? locals.mensagem : null; %>
-    <% const listaArquivosMd = (typeof locals !== 'undefined' && Array.isArray(locals.files)) ? locals.files : []; %>
-    <% const arquivoAtualMd = (typeof locals !== 'undefined' && locals.currentFile) ? locals.currentFile : ''; %>
-    <% const conteudoMd = (typeof locals !== 'undefined' && typeof locals.content !== 'undefined') ? locals.content : ''; %>
-    <% const listaImagensMd = (typeof locals !== 'undefined' && Array.isArray(locals.images)) ? locals.images : []; %>
+    <%
+        const mensagemEditor = (typeof locals !== 'undefined' && locals.mensagem) ? locals.mensagem : null;
+        const listaArquivosMd = (typeof locals !== 'undefined' && Array.isArray(locals.files)) ? locals.files : [];
+        const arquivoAtualMd = (typeof locals !== 'undefined' && locals.currentFile) ? locals.currentFile : '';
+        const conteudoMd = (typeof locals !== 'undefined' && typeof locals.content !== 'undefined') ? locals.content : '';
+        const listaImagensMd = (typeof locals !== 'undefined' && Array.isArray(locals.images)) ? locals.images : [];
+    %>
 
-    <main class="container-fluid markdown-editor-page">
-        <section class="card border-0 shadow-sm markdown-editor-card" aria-labelledby="editor-title">
+    <main class="container-fluid py-2 markdown-editor-page">
+        <section class="card card-custom border-0 shadow-sm markdown-editor-card" aria-labelledby="editor-title">
             <header class="card-header bg-success text-white d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <h1 class="h4 mb-0" id="editor-title">Editor de arquivos Markdown</h1>
-                <span class="small">Os arquivos são salvos em <code class="text-white">ReadMe/</code></span>
+                <h3 class="mb-0 fs-4" id="editor-title">Editor de Arquivos Markdown</h3>
+                <span class="badge text-bg-light text-dark">Diretório: <code>ReadMe/</code></span>
             </header>
-            <div class="card-body">
-                <% if (mensagemEditor) { %>
-                    <div class="alert alert-success py-2 markdown-no-print" role="status"><%= mensagemEditor %></div>
-                <% } %>
-                <% if (!listaArquivosMd.length) { %>
-                    <div class="alert alert-warning markdown-no-print" role="status">Não há arquivos .md na pasta ReadMe/.</div>
-                <% } %>
 
-                <div class="d-flex flex-wrap align-items-center gap-2 mb-3 markdown-no-print">
-                    <label class="form-label mb-0 fw-semibold" for="markdown-file">Arquivo</label>
+            <div class="bg-body-tertiary border-bottom px-3 py-2 markdown-no-print">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <label class="form-label mb-0 fw-semibold small" for="markdown-file">Arquivo:</label>
                     <select class="form-select form-select-sm markdown-file-select" id="markdown-file" <%= listaArquivosMd.length ? '' : 'disabled' %>>
                         <% listaArquivosMd.forEach(file => { %>
                             <option value="<%= file %>" <%= file === arquivoAtualMd ? 'selected' : '' %>><%= file %></option>
                         <% }); %>
                     </select>
-                    <button class="btn btn-success btn-sm" id="save-markdown" type="button" <%= arquivoAtualMd ? '' : 'disabled' %>>
+                    <button class="btn btn-success btn-sm fw-semibold" id="save-markdown" type="button" <%= arquivoAtualMd ? '' : 'disabled' %>>
                         <span aria-hidden="true">💾</span> Salvar
                     </button>
                     <button class="btn btn-outline-primary btn-sm" id="export-pdf" type="button" <%= arquivoAtualMd ? '' : 'disabled' %>>
@@ -64,9 +60,9 @@ Tema:
                     <button class="btn btn-outline-warning btn-sm" id="export-slides" type="button" <%= arquivoAtualMd ? '' : 'disabled' %>>
                         <span aria-hidden="true">📐</span> Exportar Slides (4:5)
                     </button>
-                    <span class="small text-body-secondary" id="save-status" role="status" aria-live="polite"></span>
+                    <span class="small text-body-secondary ms-auto" id="save-status" role="status" aria-live="polite"></span>
                 </div>
-                <div class="btn-toolbar markdown-toolbar mb-2 markdown-no-print" role="toolbar" aria-label="Formatação Markdown">
+                <div class="btn-toolbar markdown-toolbar" role="toolbar" aria-label="Formatação Markdown">
                     <div class="btn-group btn-group-sm me-2 mb-1" role="group" aria-label="Ênfase">
                         <button class="btn btn-outline-secondary" type="button" data-md-action="bold" title="Negrito" aria-label="Negrito"><strong>B</strong></button>
                         <button class="btn btn-outline-secondary" type="button" data-md-action="italic" title="Itálico" aria-label="Itálico"><em>I</em></button>
@@ -90,33 +86,48 @@ Tema:
                         <button class="btn btn-outline-secondary" type="button" id="open-image-picker" title="Inserir imagem" aria-label="Inserir imagem">🖼️</button>
                     </div>
                 </div>
+            </div>
+
+            <div class="card-body pt-2">
+                <% if (mensagemEditor) { %>
+                    <div class="alert alert-success alert-dismissible fade show py-2 markdown-no-print" role="status">
+                        <%= mensagemEditor %>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                    </div>
+                <% } %>
+                <% if (!listaArquivosMd.length) { %>
+                    <div class="alert alert-warning markdown-no-print" role="status">Não há arquivos .md na pasta ReadMe/.</div>
+                <% } %>
 
                 <div class="row g-3">
                     <div class="col-12 col-xl-6 markdown-source-col">
-                        <label class="form-label fw-semibold" for="markdown-content">Conteúdo Markdown</label>
-                        <textarea class="form-control markdown-source" id="markdown-content" spellcheck="false"><%= conteudoMd %></textarea>
+                        <div class="border rounded-3 p-3 h-100 bg-body-tertiary bg-opacity-25">
+                            <label class="form-label titulo-secao fw-semibold mb-2 pb-1 border-bottom d-block" for="markdown-content">Conteúdo Markdown</label>
+                            <textarea class="form-control markdown-source" id="markdown-content" spellcheck="false"><%= conteudoMd %></textarea>
+                        </div>
                     </div>
                     <div class="col-12 col-xl-6 markdown-preview-col">
-                        <div class="d-flex justify-content-between align-items-center mb-2 markdown-preview-header">
-                            <h2 class="h6 fw-semibold mb-0">Pré-visualização</h2>
-                            <span class="small text-body-secondary">HTML sanitizado + Mermaid</span>
+                        <div class="border rounded-3 p-3 h-100 bg-body-tertiary bg-opacity-25">
+                            <div class="d-flex justify-content-between align-items-center mb-2 pb-1 border-bottom markdown-preview-header">
+                                <h2 class="h6 titulo-secao fw-semibold mb-0">Pré-visualização</h2>
+                                <span class="small text-body-secondary">HTML sanitizado + Mermaid</span>
+                            </div>
+                            <article class="markdown-preview border rounded bg-body p-3" id="markdown-preview" aria-live="polite"></article>
                         </div>
-                        <article class="markdown-preview border rounded bg-body p-3" id="markdown-preview" aria-live="polite"></article>
                     </div>
                 </div>
             </div>
         </section>
     </main>
-
     <div class="modal fade" id="image-picker-modal" tabindex="-1" aria-labelledby="image-picker-title" aria-hidden="true">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <div class="modal-header">
+                <div class="modal-header bg-success text-white">
                     <h2 class="modal-title fs-5" id="image-picker-title">Inserir imagem</h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
                 </div>
                 <div class="modal-body">
-                    <label class="form-label" for="existing-image">Imagens existentes</label>
+                    <label class="form-label fw-semibold" for="existing-image">Imagens existentes</label>
                     <div class="input-group mb-3">
                         <select class="form-select" id="existing-image">
                             <% listaImagensMd.forEach(image => { %>
@@ -126,9 +137,9 @@ Tema:
                         <button class="btn btn-outline-success" type="button" id="insert-existing-image" <%= listaImagensMd.length ? '' : 'disabled' %>>Inserir</button>
                     </div>
                     <hr>
-                    <label class="form-label" for="new-image">Enviar uma imagem (PNG, JPEG, GIF ou WebP; até 10 MB)</label>
+                    <label class="form-label fw-semibold" for="new-image">Enviar uma imagem (PNG, JPEG, GIF ou WebP; até 10 MB)</label>
                     <input class="form-control" id="new-image" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
-                    <button class="btn btn-success mt-2" type="button" id="upload-and-insert-image">Enviar e inserir</button>
+                    <button class="btn btn-success fw-semibold mt-2" type="button" id="upload-and-insert-image">Enviar e inserir</button>
                     <div class="small text-body-secondary mt-2" id="image-upload-status" role="status" aria-live="polite"></div>
                 </div>
             </div>
