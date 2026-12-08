@@ -1,26 +1,29 @@
 <!-- =========================================================
-  ARQUIVO: views/index/index-canoas.ejs
-  Canoas - RS (Layout Padrao Responsivo + MySQL Vitrine)
-  Autor: Felipe Rodrigues - FullTime Technology
+  ARQUIVO: views/simbolos/index-canoas.ejs
+
+  VITRINE DE SÍMBOLO 3D - CANOAS - RS
+
+  Tecnologias:
+- HTML5
+- CSS3
+- Bootstrap 5.3
+- ExpressJS
+- EJS (Embedded JavaScript)
+
+  Tema:
+- Light
+- Dark
+- Auto
+
+  Autor: Felipe Rodrigues - FullTime Technology (Otimizado 2026)
 ========================================================= -->
 <!doctype html>
 <html lang="pt-BR" data-bs-theme="auto">
 <head>
-  <%- include('../partials/head', { pageTitle: 'Canoas - RS' }) %>
+  <%- include('../partials/head', { pageTitle: 'Canoas - RS | FullTime Technology' }) %>
   <style>
-    html, body { height: 100%; overflow: hidden !important; }
-    #vitrineCard {
-      position: fixed !important;
-      top: calc(var(--navbar-height, 56px) + 6px) !important;
-      bottom: 36px !important;
-      left: 12px !important;
-      right: 12px !important;
-      display: flex !important;
-      flex-direction: column !important;
-      overflow: hidden !important;
-    }
-    #vitrineCard > .card-body {
-      flex: 1 1 auto;
+    .vitrine-stage {
+      min-height: calc(100vh - var(--navbar-height, 56px) - 110px);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -30,16 +33,18 @@
 </head>
 <body>
   <%- include('../partials/nav-sistema') %>
+  <% const vitrineSimbolo = (typeof locals !== 'undefined' && locals.vitrine) ? locals.vitrine : {}; %>
 
-  <main class="container-fluid">
-    <div id="vitrineCard" class="card card-custom border-0">
-      <div class="card-header bg-success text-white">
-        <h3 class="mb-0 text-center">Canoas - RS</h3>
+  <main class="container-fluid py-2">
+    <div id="vitrineCard" class="card card-custom border-0 shadow-sm">
+      <div class="card-header bg-success text-white d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h3 class="mb-0 fs-4">Canoas - RS</h3>
+        <span class="badge text-bg-light text-dark">Símbolo 3D</span>
       </div>
-      <div class="card-body px-4 py-3">
+      <div class="card-body vitrine-stage px-4 py-4">
         <div class="coin-container m-0">
-          <div class="coin" id="coinLogo" style="<%= (typeof vitrine !== 'undefined' && vitrine.styleVars) ? vitrine.styleVars : '' %>" title="Clique para pausar ou retomar a rotação">
-            <img src="<%= (typeof vitrine !== 'undefined' && vitrine.imagemUrl) ? vitrine.imagemUrl : '/images/Logotipos/AA-logo-Canoas-transparente.png' %>" alt="Canoas - RS">
+          <div class="coin" id="coinLogo" style="<%= vitrineSimbolo.styleVars || '' %>" title="Clique para pausar ou retomar a rotação">
+            <img src="<%= vitrineSimbolo.imagemUrl || '/images/Logotipos/AA-logo-Canoas-transparente.png' %>" alt="Canoas - RS">
           </div>
         </div>
       </div>

@@ -13,10 +13,9 @@
 ========================================================= */
 
 const express = require('express');
-const mysql = require('mysql2/promise');
 const { obterVitrinePorSlug } = require('../private/js/vitrine-config');
 const { hashPassword, verifyPassword, isPasswordHash } = require('../private/js/password-utils');
-const { dbConfig, DB_NAME, exigirAutenticacao, obterConexao } = require('../private/js/shared');
+const { exigirAutenticacao, obterConexao } = require('../private/js/shared');
 
 const router = express.Router();
 
@@ -185,7 +184,6 @@ router.get('/logout', (req, res) => {
 
 // Rotas de telas gerais do sistema
 router.get('/index-sistema', exigirAutenticacao, (req, res) => res.render('index/index-sistema'));
-router.get('/retaguarda', exigirAutenticacao, (req, res) => res.render('retaguarda/retaguarda'));
 router.get('/terra', exigirAutenticacao, async (req, res) => res.render('index/index-terra', { vitrine: await obterVitrinePorSlug('terra') }));
 
 // Rotas institucionais e perfis (views/institucional/)
