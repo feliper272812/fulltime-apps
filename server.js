@@ -53,6 +53,7 @@ const indexRoutes = require('./routes/index');
 const usuariosRoutes = require('./routes/usuarios');
 const empresaRoutes = require('./routes/empresa');
 const pdvRoutes = require('./routes/pdv');
+const pdvApiRoutes = require('./routes/pdv-api');
 const { registerNewsRoutes } = require('./routes/news');
 const { registerMarkdownEditorRoutes } = require('./routes/markdown-editor');
 const jsonreader5Routes = require('./routes/jsonreader5');
@@ -319,6 +320,7 @@ async function iniciarServidor() {
   app.use('/usuarios', usuariosRoutes);
   app.use('/empresa', empresaRoutes);
   app.use('/pdv', pdvRoutes);
+  app.use('/', pdvApiRoutes);
   registerNewsRoutes(app, { mysql, dbConfig, DB_NAME, exigirAutenticacao });
   registerMarkdownEditorRoutes(app, { exigirAutenticacao, projectDir: __dirname });
   app.use('/jsonreader5', jsonreader5Routes);
