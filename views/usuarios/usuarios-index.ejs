@@ -23,7 +23,7 @@
     <%- include('../partials/head', { pageTitle: 'Usuários' }) %>
 </head>
 <body>
-    <%- include('../partials/navbar') %>
+    <%- include('../partials/nav-sistema') %>
     <%
         const usuarioSessao = (typeof locals !== 'undefined' && (locals.usuarioLogado || locals.usuario || locals.usuarioAtual))
             ? (locals.usuarioLogado || locals.usuario || locals.usuarioAtual)
