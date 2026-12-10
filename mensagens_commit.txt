@@ -27,3 +27,5 @@ feat(markdown-editor): adiciona botão e funcionalidade para criar novos arquivo
 feat(apresentador): adiciona botão Encerrar Apresentação com tela de encerramento e corrige seletor de título
 
 chore(scripts): adiciona sincronizador de módulos e habilita suporte a agentes no VS Code
+
+docs(readme): adiciona diagrama de arquitetura DNS e Web em ReadMe/DNS.md
