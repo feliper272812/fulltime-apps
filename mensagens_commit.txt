@@ -25,3 +25,5 @@ fix(server): adiciona tratadores globais de erro fatal para resiliência do clus
 feat(markdown-editor): adiciona botão e funcionalidade para criar novos arquivos .md
 
 feat(apresentador): adiciona botão Encerrar Apresentação com tela de encerramento e corrige seletor de título
+
+chore(scripts): adiciona sincronizador de módulos e habilita suporte a agentes no VS Code
