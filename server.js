@@ -50,6 +50,7 @@ const { carregarPermissoes } = require('./middlewares/permissoesMiddleware');
 
 // Importação dos módulos de rotas do Sistema, Ferramentas e PDV
 const indexRoutes = require('./routes/index');
+const creditosRoutes = require('./routes/creditos');
 const usuariosRoutes = require('./routes/usuarios');
 const empresaRoutes = require('./routes/empresa');
 const pdvRoutes = require('./routes/pdv');
@@ -317,6 +318,7 @@ async function iniciarServidor() {
   app.use(carregarPermissoes);
 
   app.use('/', indexRoutes);
+  app.use('/creditos', creditosRoutes);
   app.use('/usuarios', usuariosRoutes);
   app.use('/empresa', empresaRoutes);
   app.use('/pdv', pdvRoutes);
