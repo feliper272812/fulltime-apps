@@ -331,6 +331,7 @@ async function iniciarServidor() {
   app.use('/apresentador', apresentadorRoutes);
   app.use('/conversor-webm-mp4', conversorWebmMp4Routes);
   app.use('/api/ax', axRoutes);
+app.use("/api/search", require("./routes/smartSearchRoutes"));
 
   app.listen(PORT, HOST, () => {
     logger.info(`FullTime Apps rodando em: http://${HOST}:${PORT}`);
