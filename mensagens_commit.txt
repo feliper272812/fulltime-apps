@@ -73,3 +73,7 @@ feat(busca): implementa filtro inteligente por coluna com deteccao semantica
 docs: atualiza historico de commits
 
 feat(ax): adiciona trigger e skill de controle de pendencias
+
+docs: atualiza historico de commits
+
+feat(busca): adiciona motor smart-search-engine e manual de skills/mcps
