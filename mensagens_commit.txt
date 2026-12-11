@@ -69,3 +69,7 @@ docs: atualiza historico de commits
 feat(ia): configura MCPs portaveis, regras multiplataforma e manual incremental de skills
 
 feat(busca): implementa filtro inteligente por coluna com deteccao semantica
+
+docs: atualiza historico de commits
+
+feat(ax): adiciona trigger e skill de controle de pendencias
