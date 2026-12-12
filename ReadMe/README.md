@@ -182,7 +182,7 @@ flowchart TD
     ├── .vscode/                         # extensions.json, mcp.json e settings.json portáveis
     ├── middlewares/                     # permissoesMiddleware.js (Admin vs Operador)
     ├── routes/                          # apresentador, axRoutes, conversor-webm-mp4, creditos, empresa, index, jsonreader5, markdown-editor, news, pdv, pdv-api, remover-fundo, usuarios, video-chat
-    ├── private/js/                      # shared.js, password-utils.js, session-secret.js, empresa-config.js, vitrine-config.js e *-schema.js / *-utils.js
+    ├── private/js/                      # shared.js, password-utils.js, session-secret.js, empresa-config.js, temas-config.js, vitrine-config.js e *-schema.js / *-utils.js
     ├── public/                          # 503.html, llms.txt, css/, js/ e images/ (fulltime-icones, Logotipos, Materias, News, Produtos, Usuarios)
     ├── views/                           # partials (nav-sistema), index, institucional, simbolos, empresa, usuarios, news, markdown-editor, apresentador, conversor-webm-mp4, pdv, jsonreader5, remover-fundo, video-chat
     ├── scripts/                         # gerar-env.js, selecionar-empresa.js, extrair-commits.js, pos-alteracao-ia.js, sincronizar-modulos.ps1 e migrações
@@ -216,6 +216,19 @@ erDiagram
         MEDIUMTEXT data
     }
 
+    temas_sistema {
+        INT id PK "auto_increment"
+        VARCHAR slug UK
+        VARCHAR nome
+        VARCHAR icone
+        ENUM modo_base "light | dark"
+        JSON variaveis_json
+        INT ordem
+        TINYINT padrao_sistema
+        TINYINT ativo
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
     empresas {
         INT id PK "auto_increment"
         VARCHAR razao_social
