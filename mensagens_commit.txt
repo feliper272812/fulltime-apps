@@ -83,3 +83,5 @@ docs: atualiza historico de commits
 docs: atualiza historico de commits
 
 refactor(routes): adiciona fallback defensivo de vitrine e pageTitle nas rotas gerais
+
+refactor(empresa): padroniza select de UF com lista centralizada ESTADOS de shared.js

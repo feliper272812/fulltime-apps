@@ -21,6 +21,7 @@ const express = require('express');
 const router = express.Router();
 
 const {
+  ESTADOS,
   exigirAutenticacao,
   obterConexao,
   idValido
@@ -77,6 +78,7 @@ router.get('/', exigirPermissao('empresa', 'visualizar'), async (req, res) => {
       empresas,
       empresaAtiva,
       empresaEdicao,
+      estados: ESTADOS,
       modoNovo,
       sucesso: String(req.query.sucesso || ''),
       erro: String(req.query.erro || '')
@@ -87,6 +89,7 @@ router.get('/', exigirPermissao('empresa', 'visualizar'), async (req, res) => {
       empresas: [],
       empresaAtiva: res.locals.empresa,
       empresaEdicao: res.locals.empresa,
+      estados: ESTADOS,
       modoNovo: false,
       sucesso: '',
       erro: `Erro ao carregar dados da empresa: ${err.message}`
