@@ -79,3 +79,7 @@ docs: atualiza historico de commits
 feat(busca): adiciona motor smart-search-engine e manual de skills/mcps
 
 docs: atualiza historico de commits
+
+docs: atualiza historico de commits
+
+refactor(routes): adiciona fallback defensivo de vitrine e pageTitle nas rotas gerais

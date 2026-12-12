@@ -182,23 +182,32 @@ router.get('/logout', (req, res) => {
   });
 });
 
+async function carregarVitrineSegura(req, slug) {
+  try {
+    return await obterVitrinePorSlug(slug);
+  } catch (err) {
+    req.log?.warn({ err, slug }, 'Vitrine indisponível; usando padrão da view');
+    return null;
+  }
+}
+
 // Rotas de telas gerais do sistema
-router.get('/index-sistema', exigirAutenticacao, (req, res) => res.render('index/index-sistema'));
-router.get('/terra', exigirAutenticacao, async (req, res) => res.render('index/index-terra', { vitrine: await obterVitrinePorSlug('terra') }));
+router.get('/index-sistema', exigirAutenticacao, (req, res) => res.render('index/index-sistema', { pageTitle: 'Sistema | FullTime Technology' }));
+router.get('/terra', exigirAutenticacao, async (req, res) => res.render('index/index-terra', { pageTitle: 'Planeta Terra | FullTime Technology', vitrine: await carregarVitrineSegura(req, 'terra') }));
 
 // Rotas institucionais e perfis (views/institucional/)
-router.get('/about', exigirAutenticacao, async (req, res) => res.render('institucional/about', { vitrine: await obterVitrinePorSlug('about') }));
-router.get('/fulltime', exigirAutenticacao, async (req, res) => res.render('institucional/index-fulltime', { vitrine: await obterVitrinePorSlug('fulltime') }));
-router.get('/gabriel-constantino', exigirAutenticacao, async (req, res) => res.render('institucional/gabriel-constantino', { vitrine: await obterVitrinePorSlug('gabriel-constantino') }));
-router.get('/felipe', exigirAutenticacao, async (req, res) => res.render('institucional/felipe', { vitrine: await obterVitrinePorSlug('felipe') }));
+router.get('/about', exigirAutenticacao, async (req, res) => res.render('institucional/about', { pageTitle: 'Sobre o Sistema | FullTime Technology', vitrine: await carregarVitrineSegura(req, 'about') }));
+router.get('/fulltime', exigirAutenticacao, async (req, res) => res.render('institucional/index-fulltime', { pageTitle: 'FullTime Technology | Institucional', vitrine: await carregarVitrineSegura(req, 'fulltime') }));
+router.get('/gabriel-constantino', exigirAutenticacao, async (req, res) => res.render('institucional/gabriel-constantino', { pageTitle: 'Gabriel Constantino | Institucional', vitrine: await carregarVitrineSegura(req, 'gabriel-constantino') }));
+router.get('/felipe', exigirAutenticacao, async (req, res) => res.render('institucional/felipe', { pageTitle: 'Felipe Rodrigues | Institucional', vitrine: await carregarVitrineSegura(req, 'felipe') }));
 
 // Rotas de símbolos e páginas temáticas (views/simbolos/)
-router.get('/brasil', exigirAutenticacao, async (req, res) => res.render('simbolos/index-brasil', { vitrine: await obterVitrinePorSlug('brasil') }));
-router.get('/rs', exigirAutenticacao, async (req, res) => res.render('simbolos/index-rs', { vitrine: await obterVitrinePorSlug('rs') }));
-router.get('/canoas', exigirAutenticacao, async (req, res) => res.render('simbolos/index-canoas', { vitrine: await obterVitrinePorSlug('canoas') }));
-router.get('/sesc', exigirAutenticacao, async (req, res) => res.render('simbolos/index-sesc', { vitrine: await obterVitrinePorSlug('sesc') }));
-router.get('/constantino', exigirAutenticacao, async (req, res) => res.render('simbolos/index-constantino', { vitrine: await obterVitrinePorSlug('constantino') }));
-router.get('/pt', exigirAutenticacao, async (req, res) => res.render('simbolos/index-pt', { vitrine: await obterVitrinePorSlug('pt') }));
+router.get('/brasil', exigirAutenticacao, async (req, res) => res.render('simbolos/index-brasil', { pageTitle: 'Brasil | Símbolos', vitrine: await carregarVitrineSegura(req, 'brasil') }));
+router.get('/rs', exigirAutenticacao, async (req, res) => res.render('simbolos/index-rs', { pageTitle: 'Rio Grande do Sul | Símbolos', vitrine: await carregarVitrineSegura(req, 'rs') }));
+router.get('/canoas', exigirAutenticacao, async (req, res) => res.render('simbolos/index-canoas', { pageTitle: 'Canoas | Símbolos', vitrine: await carregarVitrineSegura(req, 'canoas') }));
+router.get('/sesc', exigirAutenticacao, async (req, res) => res.render('simbolos/index-sesc', { pageTitle: 'Sesc | Símbolos', vitrine: await carregarVitrineSegura(req, 'sesc') }));
+router.get('/constantino', exigirAutenticacao, async (req, res) => res.render('simbolos/index-constantino', { pageTitle: 'Constantino | Símbolos', vitrine: await carregarVitrineSegura(req, 'constantino') }));
+router.get('/pt', exigirAutenticacao, async (req, res) => res.render('simbolos/index-pt', { pageTitle: 'Partido dos Trabalhadores | Símbolos', vitrine: await carregarVitrineSegura(req, 'pt') }));
 
 router.get('/sistema', exigirAutenticacao, (req, res) => {
   res.redirect('/index-sistema');
