@@ -216,10 +216,10 @@
                 <input type="text" id="exibirUnidade" class="form-control form-control-sm bg-body-secondary text-muted" placeholder="⚖️ UN / Kg" aria-label="Unidade" disabled>
               </div>
               <div class="col-6 col-sm-6 d-grid">
-                <button type="button" class="btn btn-sm btn-outline-success fw-semibold" onclick="abrirScanner()" title="Escanear código de barras pela câmera">📷 Escanear</button>
+                <button type="button" class="btn btn-sm btn-outline-success fw-semibold" data-ft-action="abrirScanner" title="Escanear código de barras pela câmera">📷 Escanear</button>
               </div>
               <div class="col-6 col-sm-6 d-grid">
-                <button type="button" class="btn btn-sm btn-success fw-semibold" onclick="buscarProduto()">🔎 Buscar Produto</button>
+                <button type="button" class="btn btn-sm btn-success fw-semibold" data-ft-action="buscarProduto">🔎 Buscar Produto</button>
               </div>
             </div>
           </div>
@@ -245,8 +245,8 @@
               <strong id="pdvClienteNome" data-cliente-id="" data-cliente-doc="">Consumidor Final</strong>
             </div>
             <div class="btn-group btn-group-sm flex-shrink-0">
-              <button type="button" class="btn btn-outline-success py-0" onclick="abrirBuscaCliente({ onSelecionar: c => { const el = document.getElementById('pdvClienteNome'); el.textContent = c.nomeRazao + (c.documentoFormatado ? ' (' + c.documentoFormatado + ')' : ''); el.dataset.clienteId = c.id; el.dataset.clienteDoc = c.documentoFormatado || ''; } })">🔍 Cliente</button>
-              <button type="button" class="btn btn-outline-secondary py-0" title="Limpar cliente" onclick="const el = document.getElementById('pdvClienteNome'); el.textContent = 'Consumidor Final'; el.dataset.clienteId = ''; el.dataset.clienteDoc = '';">✖</button>
+              <button type="button" class="btn btn-outline-success py-0" data-ft-action="pdvSelecionarCliente">🔍 Cliente</button>
+              <button type="button" class="btn btn-outline-secondary py-0" title="Limpar cliente" data-ft-action="pdvLimparCliente">✖</button>
             </div>
           </div>
 
@@ -265,10 +265,10 @@
 
               <div class="row g-2">
                 <div class="col-6">
-                  <button type="button" class="btn btn-outline-danger w-100 fw-bold py-2 shadow-sm" onclick="cancelarVenda()">❌ Cancelar Venda</button>
+                  <button type="button" class="btn btn-outline-danger w-100 fw-bold py-2 shadow-sm" data-ft-action="cancelarVenda">❌ Cancelar Venda</button>
                 </div>
                 <div class="col-6">
-                  <button type="button" class="btn btn-success w-100 fw-bold py-2 shadow-sm" onclick="finalizarVenda()">💳 Finalizar Venda</button>
+                  <button type="button" class="btn btn-success w-100 fw-bold py-2 shadow-sm" data-ft-action="finalizarVenda">💳 Finalizar Venda</button>
                 </div>
               </div>
             </div>
