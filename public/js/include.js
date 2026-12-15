@@ -1,3 +1,7 @@
+/* =========================================================
+   ARQUIVO: fulltime-apps/public/js/include.js
+   Autor: Felipe Rodrigues - FullTime Technology (2026)
+   ========================================================= */
 function loadHTML(id, url) {
   const container = document.getElementById(id);
   

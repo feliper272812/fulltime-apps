@@ -1,3 +1,7 @@
+/* =========================================================
+   ARQUIVO: fulltime-apps/private/js/news-utils.js
+   Autor: Felipe Rodrigues - FullTime Technology (2026)
+   ========================================================= */
 const { randomBytes } = require('crypto');
 const { textoCampo } = require('./shared');
 

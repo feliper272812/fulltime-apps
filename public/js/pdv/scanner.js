@@ -1,3 +1,7 @@
+/* =========================================================
+   ARQUIVO: fulltime-apps/public/js/pdv/scanner.js
+   Autor: Felipe Rodrigues - FullTime Technology (2026)
+   ========================================================= */
 /**
  * =========================================================================
  * ARQUIVO: scanner.js (Versão Híbrida: Câmera + Arquivo Local)
