@@ -1,3 +1,4 @@
+const path = require('path');
 /* =========================================================
   ARQUIVO: server.js - FULLTIME APPS (OOP via FullTimeServer)
   Autor: Felipe Rodrigues - FullTime Technology (2026)
