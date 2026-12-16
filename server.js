@@ -29,9 +29,6 @@ class FullTimeAppsServer extends FullTimeServer {
 
   registerRoutes(app) {
     const { dbConfig, DB_NAME, exigirAutenticacao } = this.shared;
-
-    app.use('/pdv', require('./routes/pdv'));
-    app.use('/', require('./routes/pdv-api'));
     registerNewsRoutes(app, { mysql: this.mysql, dbConfig, DB_NAME, exigirAutenticacao });
     registerMarkdownEditorRoutes(app, { exigirAutenticacao, projectDir: __dirname });
     app.use('/jsonreader5', require('./routes/jsonreader5'));
