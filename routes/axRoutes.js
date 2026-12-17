@@ -88,7 +88,7 @@ router.get('/status', async (req, res) => {
     },
     modulosAtivos: [
       { nome: 'PDV / Frente de Caixa', rota: '/pdv', tipo: 'pdv' },
-      { nome: 'Administração', rota: '/administracao', tipo: 'admin' },
+      { nome: 'Retaguarda', rota: '/retaguarda', tipo: 'pdv' },
       { nome: 'Edições e Notícias', rota: '/edicoes', tipo: 'portal' },
       { nome: 'Editor Markdown', rota: '/markdown-editor', tipo: 'ferramenta' },
       { nome: 'JSON Reader', rota: '/jsonreader5', tipo: 'ferramenta' },
