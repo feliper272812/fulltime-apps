@@ -2,7 +2,7 @@
    ARQUIVO: fulltime-apps/private/js/orcamentos-utils.js
    Autor: Felipe Rodrigues - FullTime Technology (2026)
    ========================================================= */
-const { dataISO } = require('./shared');
+const { dataISO } = require('@fulltime/core/private/js/shared');
 
 const MAX_ITENS = 1000;
 const MAX_TOTAL_CENTAVOS = 99999999999999;

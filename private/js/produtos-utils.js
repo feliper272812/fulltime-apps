@@ -5,7 +5,7 @@
    Autor: Felipe Rodrigues - FullTime Technology
 ========================================================= */
 
-const { textoCampo: textoBase, dataISO } = require('./shared');
+const { textoCampo: textoBase, dataISO } = require('@fulltime/core/private/js/shared');
 
 function textoCampo(dados, nomes, maximo, rotulo, obrigatorio = false) {
   const texto = textoBase(dados, nomes, maximo, rotulo);

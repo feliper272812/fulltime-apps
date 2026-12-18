@@ -13,7 +13,7 @@ const {
   calcularDigitoCNPJ,
   validarCNPJ,
   formatarCNPJ
-} = require('./shared');
+} = require('@fulltime/core/private/js/shared');
 
 function normalizarFornecedor(dados) {
   if (!dados || typeof dados !== 'object' || Array.isArray(dados)) {

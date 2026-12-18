@@ -5,7 +5,7 @@
    Autor: Felipe Rodrigues - FullTime Technology
 ========================================================= */
 
-const { textoCampo } = require('./shared');
+const { textoCampo } = require('@fulltime/core/private/js/shared');
 
 const STATUS_ORDENS_SERVICO = ['Aberta', 'Em Andamento', 'Finalizada', 'Cancelada'];
 const PRIORIDADES_ORDENS_SERVICO = ['Baixa', 'Média', 'Alta', 'Urgente'];

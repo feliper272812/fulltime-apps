@@ -1,7 +1,7 @@
 {
     "name":  "fulltime-apps",
     "version":  "1.0.0",
-    "description":  "FullTime Apps - Ferramentas Utilitárias, Portal de Notícias e PDV",
+    "description":  "FullTime Apps - Ferramentas UtilitÃ¡rias, Portal de NotÃ­cias e PDV",
     "main":  "server.js",
     "scripts":  {
                     "start":  "node server.js",
@@ -34,7 +34,8 @@
                          "pino-http":  "^11.0.0",
                          "pino-roll":  "^4.0.0",
                          "sanitize-html":  "^2.18.2",
-                         "fulltime-core": "file:../fulltime-core"
+                         "fulltime-core":  "file:../fulltime-core",
+                         "@fulltime/core":  "*"
                      },
     "devDependencies":  {
                             "nodemon":  "^3.1.11",
