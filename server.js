@@ -28,6 +28,7 @@ class FullTimeAppsServer extends FullTimeServer {
   }
 
   registerRoutes(app) {
+    app.use('/', require('./routes/portal-apps'));
     const { dbConfig, DB_NAME, exigirAutenticacao } = this.shared;
     registerNewsRoutes(app, { mysql: this.mysql, dbConfig, DB_NAME, exigirAutenticacao });
     registerMarkdownEditorRoutes(app, { exigirAutenticacao, projectDir: __dirname });

@@ -3,7 +3,15 @@
    Autor: Felipe Rodrigues - FullTime Technology (2026)
    ========================================================= */
 const { randomBytes } = require('crypto');
-const { textoCampo } = require('./shared');
+const path = require('path');
+const fs = require('fs');
+const _coreDir = path.resolve(__dirname, '..', '..', '..', 'fulltime-core');
+const _sharedMod = fs.existsSync(_coreDir)
+  ? require(path.join(_coreDir, 'private', 'js', 'shared'))
+  : require('fulltime-core/utils/shared');
+const { textoCampo } = typeof _sharedMod.criarShared === 'function'
+  ? _sharedMod.criarShared(path.resolve(__dirname, '..', '..'))
+  : _sharedMod;
 
 const STATUS_EDICOES = ['Editando', 'Fechada'];
 const TIPOS_MATERIA = ['foto-esquerda', 'imagem-grande', 'texto', 'manchete', 'opiniao'];

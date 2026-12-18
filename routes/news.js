@@ -1,3 +1,18 @@
+const _pathCore = require('path');
+const _fsCore = require('fs');
+const _coreDir = _pathCore.resolve(__dirname, '..', '..', 'fulltime-core');
+const _sharedMod = _fsCore.existsSync(_coreDir)
+  ? require(_pathCore.join(_coreDir, 'private', 'js', 'shared'))
+  : require('fulltime-core/utils/shared');
+const _sharedCore = typeof _sharedMod.criarShared === 'function'
+  ? _sharedMod.criarShared(_pathCore.resolve(__dirname, '..'))
+  : _sharedMod;
+const _permMod = _fsCore.existsSync(_coreDir)
+  ? require(_pathCore.join(_coreDir, 'middlewares', 'permissoesMiddleware'))
+  : require('fulltime-core/middlewares');
+const _permCore = typeof _permMod.criarPermissoesMiddleware === 'function'
+  ? _permMod.criarPermissoesMiddleware(_sharedCore.pool)
+  : _permMod;
 /* =========================================================
   ARQUIVO: routes/news.js
 
@@ -16,7 +31,7 @@
 
   Autor: Felipe Rodrigues - FullTime Technology (Otimizado 2026)
 ========================================================= */
-const { exigirPerfil } = require('../private/js/shared');
+const { exigirPerfil } = _sharedCore;
 const {
   dataHoraParaMySQL,
   formatarDataBR,
